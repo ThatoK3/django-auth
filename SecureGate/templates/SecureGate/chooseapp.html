@@ -1,0 +1,66 @@
+{% extends 'SecureGate/base.html' %} {% block topnav %}
+<nav class="text-on-line">
+  <div class="nav-brand-image">
+    <span>
+      <a href="/">DataSenseHub</a>
+    </span>
+  </div>
+  <span class="nav-brand">
+    <h3></h3>
+  </span>
+  <ul class="links-container">
+    <li class="nav-username">
+      <span>Welcome, {{ username }}!</span>
+    </li>
+    <li class="link" onclick="submitLogout()"><a>Logout</a></li>
+  </ul>
+</nav>
+  {% endblock %} {% block content %}
+  <form class="myform100-form">
+    {% csrf_token %}
+
+    <select name="application-name" style="margin-bottom: 25px" class="input">
+      <option value="" selected="">Choose application</option>
+      <option value="">None</option>
+      <option value="">Chocolate</option>
+      <option value="">Sugar Paste</option>
+    </select>
+
+    <select name="application-team" class="input" hidden>
+      <option value="" selected="">Choose team</option>
+      <option value="">None</option>
+      <option value="">Chocolate</option>
+      <option value="">Sugar Paste</option>
+    </select>
+
+    <div class="container-myform100-form-btn">
+      <button
+        type="submit"
+        style="margin-bottom: 80px; margin-top: 30px"
+        class="myform100-form-btn"
+      >
+        Open
+      </button>
+    </div>
+
+    <div class="text-center p-t-136">
+      <a onclick="" class="txt2" href="./logaticket">
+         Request access/ report an issue
+        <i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
+      </a>
+    </div>
+  </form>
+
+  {%endblock%} 
+  
+  {% block custom_script %}
+  <script>
+    document.getElementById("dsy-logo").classList.add("rotate");
+    setTimeout(function () {
+      document.getElementById("dsy-logo").classList.remove("rotate");
+    }, 5000);
+  </script>
+
+  <script src="static/js/logTicket.js"></script>
+  {% endblock %}
+
